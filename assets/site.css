@@ -2290,3 +2290,4 @@ h3 { margin: 0 0 0.55rem; font-size: 1.08rem; }
 }
 
 .gallery-item img[src$="devesh-binwal-profile.jpg"] { object-position:50% 12%; height:auto; }
+@media (max-width:540px) { .publications-page .nowrap-term { white-space:normal; overflow-wrap:anywhere; } }
