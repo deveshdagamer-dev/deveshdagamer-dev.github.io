@@ -2242,3 +2242,16 @@ h3 { margin: 0 0 0.55rem; font-size: 1.08rem; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Publication controls and collaborator references */
+#paper-tools:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap: .85rem 1.3rem; }
+#paper-tools input[type=search] { color:var(--navy); font:inherit; border:1px solid #62868c; border-radius:6px; }
+#paper-tools label { font-weight:600; }
+#paper-tools output { color:var(--muted); }
+.publication-list .year-heading[hidden] { display:none; }
+.publications-page .pub-body > div { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:540px) {
+  .publications-page .authors strong { white-space:normal; }
+  .publications-page .pub-body .pub-toc { max-width:100%; margin-right:0 !important; }
+  #paper-tools input[type=search] { width:100%; }
+}

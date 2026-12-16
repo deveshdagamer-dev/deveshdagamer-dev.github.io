@@ -162,7 +162,7 @@
     link.className = "pill";
     link.textContent = "Download citation";
     link.download = "Binwal-" + doi.split("/").pop() + ".ris";
-    const lines = ["TY  - JOUR", "TI  - " + title, ...authors.split(", ").map(a => "AU  - " + a),
+    const lines = ["TY  - JOUR", "TI  - " + title, ...authors.split(", ").map(a => { const parts = a.trim().split(/\s+/); return "AU  - " + parts.pop() + ", " + parts.join(" "); }),
       "JO  - " + journal.split(",")[0], "PY  - " + card.dataset.year,
       "DO  - " + doi.slice(16), "UR  - " + doi, "ER  - "];
     link.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], {type:"application/x-research-info-systems"}));
