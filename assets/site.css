@@ -2,18 +2,18 @@
 
 :root {
   --ink: #2d3748;
-  --muted: #64748b;
+  --muted: #506478;
   --navy: #1a2744;
   --navy-2: #1e3a5f;
   --navy-glass: rgba(26, 39, 68, 0.78);
-  --teal: #0d9488;
+  --teal: #116d67;
   --teal-strong: #0f766e;
   --teal-soft: #f0fdfa;
   --gold: #b8860b;
   --gold-soft: #fef3c7;
   --line: #e2e8f0;
   --panel: #ffffff;
-  --bg: #fafaf8;
+  --bg: #f7f9f8;
   --paper: #ffffff;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
   --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -2266,3 +2266,27 @@ h3 { margin: 0 0 0.55rem; font-size: 1.08rem; }
   .coauthor-photos { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
   .coauthor-photos img { height:clamp(116px,29vw,210px); }
 }
+
+/* Keep small text legible on light and dark sections. */
+.eyebrow { color:#75581b; }
+.hero .eyebrow { color:#b9e6df; }
+.home-page .portrait-card { background:#fff; color:#344d60; padding:.65rem; }
+.home-page .portrait-card img { height:auto; aspect-ratio:4/5; object-position:center 50%; }
+.home-page .portrait-card .caption { padding:.12rem .42rem .3rem; opacity:1; text-align:center; }
+.research-links { display:flex; gap:.75rem 1.4rem; flex-wrap:wrap; margin:1.2rem 0; }
+.research-links a { color:#fff; text-decoration:underline; text-underline-offset:.3em; text-decoration-color:#94d4cb; font-weight:600; }
+.research-links a:hover { color:#beeee6; }
+.research-theme[id] { scroll-margin-top:9rem; }
+.snapshot-card h3 a { color:inherit; text-decoration:underline; text-decoration-color:#8fb6b0; text-underline-offset:.2em; }
+@media (max-width:900px) {
+  .home-page .hero .container { gap:1.5rem; }
+  .home-page .portrait-card { justify-self:center; width:min(100%,310px); }
+  .research-theme[id] { scroll-margin-top:13rem; }
+}
+@media(max-width:540px) {
+  .home-page .hero .container { padding-top:1.8rem; padding-bottom:1.8rem; }
+  .home-page .hero-copy p { text-align:left; line-height:1.62; }
+  .research-links { font-size:.95rem; }
+}
+
+.gallery-item img[src$="devesh-binwal-profile.jpg"] { object-position:50% 12%; height:auto; }
