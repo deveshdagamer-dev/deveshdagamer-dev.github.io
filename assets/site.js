@@ -146,3 +146,42 @@
     setupScrollIndicator();
   });
 })();
+
+// Paper filtering is optional. The complete bibliography works without JavaScript.
+(() => {
+  const tools = document.getElementById("paper-tools");
+  if (!tools) return;
+  const [search, first] = tools.querySelectorAll("input");
+  const cards = [...document.querySelectorAll("article[data-year]")];
+  const records = cards.map(card => {
+    const title = card.querySelector(".pub-title").textContent.trim();
+    const authors = card.querySelector(".authors").textContent.trim();
+    const journal = card.querySelector(".journal").firstChild.textContent.trim();
+    const doi = card.querySelector('a[href^="https://doi.org/"]').href;
+    const link = document.createElement("a");
+    link.className = "pill";
+    link.textContent = "Download citation";
+    link.download = "Binwal-" + doi.split("/").pop() + ".ris";
+    const lines = ["TY  - JOUR", "TI  - " + title, ...authors.split(", ").map(a => "AU  - " + a),
+      "JO  - " + journal.split(",")[0], "PY  - " + card.dataset.year,
+      "DO  - " + doi.slice(16), "UR  - " + doi, "ER  - "];
+    link.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], {type:"application/x-research-info-systems"}));
+    card.querySelector(".link-pills").append(link);
+    return {card, text: [title, authors, journal, doi].join(" ").toLowerCase().replace(/\s+/g, " ")};
+  });
+  function filter() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/);
+    const years = new Set();
+    let count = 0;
+    for (const {card, text} of records) {
+      const show = (!first.checked || card.dataset.first === "1") && terms.every(t => text.includes(t));
+      card.style.display = show ? "" : "none";
+      if (show) { years.add(card.dataset.year); count++; }
+    }
+    document.querySelectorAll(".year-heading").forEach(h => h.hidden = !years.has(h.textContent.trim()));
+    tools.querySelector("output").textContent = count + (count === 1 ? " paper" : " papers");
+  }
+  tools.addEventListener("input", filter);
+  tools.hidden = false;
+  filter();
+})();

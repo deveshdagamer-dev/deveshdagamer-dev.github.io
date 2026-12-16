@@ -39,7 +39,12 @@
     const caption = lightbox.querySelector(".gallery-lightbox-caption");
     const close = lightbox.querySelector(".gallery-lightbox-close");
 
+    let opener;
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Photo preview");
     const openPreview = (img, text) => {
+      opener = img;
       image.src = img.currentSrc || img.src;
       image.alt = img.alt || text || "Gallery image";
       caption.textContent = text || img.alt || "";
@@ -53,6 +58,7 @@
       lightbox.classList.remove("is-open");
       lightbox.hidden = true;
       image.removeAttribute("src");
+      opener?.focus({ preventScroll: true });
       document.documentElement.classList.remove("lightbox-open");
     };
 
@@ -77,6 +83,7 @@
       if (event.target === lightbox) closePreview();
     });
     document.addEventListener("keydown", (event) => {
+      if (!lightbox.hidden && event.key === "Tab") { event.preventDefault(); close.focus(); }
       if (!lightbox.hidden && event.key === "Escape") closePreview();
     });
   };

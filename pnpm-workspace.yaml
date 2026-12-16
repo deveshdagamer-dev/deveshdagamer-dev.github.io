@@ -1,0 +1,2 @@
+overrides:
+  'postcss-selector-parser@6.0.10': '6.1.5'
