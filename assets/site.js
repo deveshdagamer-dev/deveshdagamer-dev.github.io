@@ -106,20 +106,12 @@
       });
     });
 
-    // Only the marked clip starts automatically, once, when first in view.
-    const first = document.querySelector("video[data-autoplay]");
-    if (!first || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const start = () => {
+    // Start the first theme on load, even when it is below the fold.
+    const first = document.querySelector(".research-theme-video[autoplay]");
+    if (first && first.paused && !first.played.length) {
       first.muted = true;
-      first.play().catch(() => { /* Keep the native play control available. */ });
-    };
-    if (!("IntersectionObserver" in window)) return start();
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.intersectionRatio >= 0.25)) return;
-      observer.disconnect();
-      if (!Array.from(videos).some(video => video.played.length || !video.paused)) start();
-    }, { threshold: 0.25 });
-    observer.observe(first);
+      first.play().catch(() => { /* The poster and controls remain available. */ });
+    }
   };
 
   const setupImages = () => {
