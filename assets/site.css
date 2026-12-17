@@ -2326,3 +2326,16 @@ h3 { margin: 0 0 0.55rem; font-size: 1.08rem; }
   .publications-page .pub-body .journal-mark + .pub-title { padding:0; }
   :where(article,h2,section,div)[id] { scroll-margin-top:10rem; }
 }
+
+.news-photos .news-frame {
+  display:flex; align-items:center; justify-content:center;
+  height:clamp(225px,23vw,285px); margin:.8rem 0 1rem;
+  background:#edf2f3; border-radius:6px; overflow:hidden;
+}
+.news-photos .news-frame img { width:100%; height:100%; object-fit:contain; }
+.news-photos .switch-photo img { filter:saturate(.92) contrast(1.04); }
+.news-photos .nus-photo img { filter:brightness(1.035) contrast(1.035); }
+.news-photos .journal-photo img { width:auto; height:94%; box-shadow:0 3px 10px #16344324; }
+.news-photos .news-frame:focus-visible { outline:3px solid #156b61; outline-offset:3px; }
+.news-photos .card p:not(.meta) { text-align:left; }
+@media(min-width:961px) and (max-width:1170px) { .news-photos h3 { min-height:2.6em; } }
