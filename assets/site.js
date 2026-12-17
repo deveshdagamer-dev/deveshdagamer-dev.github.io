@@ -88,33 +88,38 @@
   };
 
   const setupVideos = () => {
-    const videos = Array.from(document.querySelectorAll("video"));
-    if (!videos.length) return;
-
-    videos.forEach((video) => {
-      video.addEventListener("error", () => {
-        const media = video.closest(".research-theme-media");
-        if (media) media.classList.add("video-failed");
+    const videos = document.querySelectorAll(".research-theme-video");
+    videos.forEach(video => {
+      const fallback = () => {
+        const link = document.createElement("a");
+        link.href = video.querySelector('source[type="video/mp4"]').src;
+        const preview = new Image();
+        preview.src = video.poster;
+        preview.alt = video.getAttribute("aria-label");
+        link.append(preview, "Open MP4 video");
+        video.replaceWith(link);
+      };
+      video.addEventListener("error", fallback, { once: true });
+      if (video.error) fallback();
+      video.addEventListener("play", () => {
+        videos.forEach(other => { if (other !== video) other.pause(); });
       });
     });
 
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      videos.forEach((video) => video.pause());
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target;
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      });
-    }, { threshold: 0.18 });
-
-    videos.forEach((video) => observer.observe(video));
+    // Only the marked clip starts automatically, once, when first in view.
+    const first = document.querySelector("video[data-autoplay]");
+    if (!first || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => {
+      first.muted = true;
+      first.play().catch(() => { /* Keep the native play control available. */ });
+    };
+    if (!("IntersectionObserver" in window)) return start();
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.intersectionRatio >= 0.25)) return;
+      observer.disconnect();
+      if (!Array.from(videos).some(video => video.played.length || !video.paused)) start();
+    }, { threshold: 0.25 });
+    observer.observe(first);
   };
 
   const setupImages = () => {
