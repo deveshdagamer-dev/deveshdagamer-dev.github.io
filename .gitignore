@@ -106,3 +106,11 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Keep private drafts, documents, site builds and repository backups local.
+_site/
+assets/docs/
+*.bundle
+*.p12
+*.pfx
+*.kdbx

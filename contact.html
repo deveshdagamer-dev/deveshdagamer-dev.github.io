@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action mailto:; upgrade-insecure-requests">
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://dcbinwal.goatcounter.com/count; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action mailto:; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Devesh Chandra Binwal | I-FIM, NUS</title>
   <meta name="description" content="Contact Devesh Chandra Binwal at the National University of Singapore for academic correspondence and collaboration enquiries.">
@@ -70,7 +70,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=20261217">
+  <link rel="stylesheet" href="assets/site.css?v=20261217-sec">
 </head>
 <body>
   <header class="site-header">
@@ -118,7 +118,7 @@
           </div>
         </article>
 
-        <article class="card full-span" style="padding: 1.5rem; max-width: 600px; margin: 0 auto;">
+        <article class="card full-span" data-layout="narrow-card">
           <h3>Contact enquiry</h3>
           <p>This form opens your email app. Review and send the message there, or use my email address above. Please omit confidential information.</p>
           <form class="contact-form" action="mailto:deveshchandrabinwal@gmail.com" method="post" enctype="text/plain">
@@ -133,16 +133,22 @@
         </article>
       </div>
     </section>
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <h2 id="privacy-title">Privacy on this website</h2>
+        <p><strong>Hosting.</strong> GitHub Pages hosts this site and logs visitors’ IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+        <p><strong>Page counts.</strong> I use <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to understand which pages readers visit. A small image request sends the page path and standard connection information, including your IP address and browser type. GoatCounter processes the address without storing it and uses no tracking cookies. The counter skips visits when the browser signals Global Privacy Control or Do Not Track.</p>
+        <p><strong>Search and contact.</strong> Publication searches run in your browser. The counter receives no search terms, link parameters or form entries. The contact form opens your email app. I receive your message and return address only if you send it. Please use the email above for privacy questions.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; 2026 Dr. Devesh Chandra Binwal</span>
-      <!-- Visitor counter can be added after configuring a privacy-friendly static-site service such as GoatCounter, Umami, or Cloudflare Web Analytics with the required account/site ID or script. -->
+      <span>&copy; 2026 Dr. Devesh Chandra Binwal · <a href="contact.html#privacy">Privacy</a></span>
       <span><a href="/">Home</a></span>
     </div>
   </footer>
-  <script src="assets/site.js?v=20261217" defer></script>
-  <script data-goatcounter="https://dcbinwal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script src="assets/site.js?v=20261217-sec" defer></script>
 </body>
 </html>

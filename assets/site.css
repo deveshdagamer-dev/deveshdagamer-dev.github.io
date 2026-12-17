@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+/* Fontsource variable fonts, Latin subset. See assets/fonts for OFL licences. */
+@font-face { font-family:Inter; font-style:normal; font-weight:100 900; font-display:swap; src:url('fonts/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family:'Playfair Display'; font-style:normal; font-weight:400 900; font-display:swap; src:url('fonts/playfair-display-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family:'Playfair Display'; font-style:italic; font-weight:400 900; font-display:swap; src:url('fonts/playfair-display-latin-wght-italic.woff2') format('woff2'); }
 
 :root {
   --ink: #2d3748;
@@ -2339,3 +2342,16 @@ h3 { margin: 0 0 0.55rem; font-size: 1.08rem; }
 .news-photos .news-frame:focus-visible { outline:3px solid #156b61; outline-offset:3px; }
 .news-photos .card p:not(.meta) { text-align:left; }
 @media(min-width:961px) and (max-width:1170px) { .news-photos h3 { min-height:2.6em; } }
+
+/* Former inline layout rules, kept local under the site security policy. */
+body [data-layout="footer-title"] { color: var(--navy); margin-bottom: 0.5rem; }
+body [data-layout="footer-end"] { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+body [data-layout="filter-bar"] { margin:1rem 0 }
+body [data-layout="filter-input"] { max-width:100%;padding:.45rem }
+body [data-layout="cover-frame"] { flex: 0 0 320px; margin: 0 2rem 0 0; padding: 0; background: none; border: 1px solid #eaeaea; box-shadow: 0 6px 18px rgba(0,0,0,0.08); overflow: hidden; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+body [data-layout="cover-art"] { width: 100%; max-width: none; height: auto; aspect-ratio: auto; object-fit: contain; mix-blend-mode: normal; transform: none; margin: 0; }
+body [data-layout="news-width"] { max-width: 1040px; margin: 0 auto; }
+body [data-layout="gold-badge"] { background: rgba(212, 175, 55, 0.15); color: #8a6d3b; }
+body [data-layout="narrow-card"] { padding: 1.5rem; max-width: 600px; margin: 0 auto; }
+#privacy { scroll-margin-top: 10rem; }
+#privacy p { max-width: 76ch; }

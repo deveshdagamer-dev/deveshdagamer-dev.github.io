@@ -187,3 +187,16 @@
   tools.hidden = false;
   filter();
 })();
+
+// Count only canonical public paths. No third-party code, query strings or referrers.
+(() => {
+  if (location.origin !== "https://deveshbinwal.com" ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  const pages = ["/", "/research.html", "/publications.html", "/highlights.html",
+    "/gallery.html", "/news.html", "/contact.html"];
+  const path = location.pathname === "/index.html" ? "/" : location.pathname;
+  if (!pages.includes(path)) return;
+  const pixel = new Image(1, 1);
+  pixel.referrerPolicy = "no-referrer";
+  pixel.src = "https://dcbinwal.goatcounter.com/count?p=" + encodeURIComponent(path);
+})();

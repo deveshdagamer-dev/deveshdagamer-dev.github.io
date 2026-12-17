@@ -32,30 +32,14 @@ This checklist is for the static public academic portfolio at `deveshbinwal.com`
 - Frontend validation should remain in place for name length, email format, message length, and script-like input.
 - If a third-party form service is added later, real spam filtering and rate limiting must be configured in that service or through Cloudflare.
 
-## Headers
+## Before every publication
 
-- `_headers` contains safe static-hosting headers, but GitHub Pages may not apply it directly.
-- Netlify headers are also configured in `netlify.toml`.
-- A strict Content-Security-Policy is staged rather than forced in `_headers` because overly strict CSP can break current images, videos, fonts, profile links, analytics, or scripts. Test CSP in report-only mode before enforcing it through a CDN or alternate host.
-
-## Secret Scanning
-
-- GitHub Actions runs Gitleaks on `push` and `pull_request`.
-- Check that GitHub secret scanning and push protection are enabled where available in the repository Security settings. GitHub secret scanning scans Git history for hardcoded credentials and alerts when secrets are detected.
-- Before pushing locally, run:
-
-```sh
-npx gitleaks detect --source . --redact --verbose
-```
-
-- If `npx` is unavailable, install or download Gitleaks from the official project and run the equivalent `gitleaks detect --source . --redact --verbose` command.
-- If a real API key was ever committed, deleting it is not enough. Revoke or rotate it immediately with the provider.
-
-## GitHub Repository Hygiene
-
-- Confirm GitHub Pages HTTPS is enforced.
-- Check the repository Security tab regularly.
-- Enable secret scanning and push protection where available.
-- Enable Dependabot alerts because package files exist.
-- Consider branch protection if multiple people edit the repository.
-- Never commit private PDFs, passports, certificates, unpublished manuscript files, API keys, credentials, or local config files.
+- Only files named in `tools/security/release-files.txt` are published. Review new files for private content and photo metadata before adding them. Keep drafts and backups outside Git.
+- Run `node tools/security/validate-static-security.mjs`, `python tools/security/assemble.py` and `pnpm audit`.
+- Install Gitleaks from its official, checksum-verified release. Run `gitleaks git --pre-commit --staged --redact=100` before committing and `gitleaks git --log-opts=--all --redact=100` before pushing. Local Git hooks are per checkout and are not transferred by cloning the repository.
+- The Pages job depends on both the release check and Gitleaks. The weekly review has read-only access. The old Hugo template workflows are archived, not active.
+- The HTML policy allows only local scripts, styles, fonts and media. A single image endpoint counts views. Check that external requests contain no visitor input. Recheck the Contact privacy notice when this changes.
+- GitHub Pages does not use the optional `_headers` template. Frame protection must be delivered in an HTTP response header on a compatible host.
+- Require branch checks in GitHub settings, verify the domain, and enable push protection where available. A public push is visible before a workflow runs.
+- Rotate any exposed credential immediately. Never paste scanner findings containing values into an issue or a log.
+- Keep a separate backup. To restore, rebuild a known-good version in a private location, review the release list and privacy controls, and apply the corrected files in a new commit. Do not redeploy withdrawn documents.

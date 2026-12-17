@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action mailto:; upgrade-insecure-requests">
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://dcbinwal.goatcounter.com/count; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action mailto:; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research News and Journal Covers | Devesh Chandra Binwal</title>
   <meta name="description" content="Research updates from Devesh Chandra Binwal, including his NUS appointment, Chemistry of Materials cover and publications on low-dimensional materials.">
@@ -55,136 +55,11 @@
     }
   }
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JR3G4VH092"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JR3G4VH092');
-  </script>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-32x32.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=20261217">
-  <style>
-    .news-timeline {
-      width: 100%;
-      max-width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-    }
-    .news-card {
-      min-width: 0;
-      width: 100%;
-      max-width: 100%;
-      display: grid;
-      grid-template-columns: 138px minmax(0, 1fr);
-      gap: 1.25rem;
-      padding: 1.25rem 1.35rem;
-      border-bottom: 1px solid var(--line);
-      align-items: start;
-    }
-    .news-card.featured {
-      border-left: 4px solid var(--teal);
-      background: linear-gradient(90deg, rgba(79, 143, 146, 0.08), transparent 42%);
-    }
-    .news-card:last-child {
-      border-bottom: none;
-    }
-    .news-date {
-      min-width: 0;
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.92rem;
-      font-family: "Inter", sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-    .news-badge {
-      display: inline-flex;
-      width: fit-content;
-      margin-bottom: 0.45rem;
-      padding: 0.2rem 0.5rem;
-      border: 1px solid rgba(79, 143, 146, 0.28);
-      border-radius: 999px;
-      color: var(--teal-strong);
-      background: rgba(79, 143, 146, 0.08);
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .news-content {
-      min-width: 0;
-      max-width: 100%;
-      overflow: hidden;
-    }
-    .news-content h3 {
-      margin-bottom: 0.5rem;
-      color: var(--navy);
-      font-size: 1.25rem;
-      overflow-wrap: break-word;
-      white-space: normal;
-    }
-    .news-content p {
-      margin: 0;
-      color: var(--ink);
-      overflow-wrap: break-word;
-      white-space: normal;
-    }
-    .news-content p + p {
-      margin-top: 0.45rem;
-    }
-    @media (max-width: 900px) {
-      .news-timeline {
-        width: 100%;
-        max-width: calc(100vw - 2rem);
-      }
-      .news-card {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-        max-width: calc(100vw - 2rem);
-        padding: 1rem;
-      }
-      .news-content {
-        max-width: calc(100vw - 4.5rem);
-      }
-      .news-content h3,
-      .news-content p {
-        width: 100%;
-        max-width: 100%;
-        overflow-wrap: anywhere;
-        white-space: normal;
-      }
-      .news-content h3 {
-        font-size: 1.03rem;
-        line-height: 1.35;
-      }
-      .news-content p {
-        font-size: 0.92rem;
-        line-height: 1.58;
-      }
-    }
-    @media (max-width: 600px) {
-      .page-title {
-        max-width: 16rem;
-        font-size: 1.65rem;
-        line-height: 1.12;
-        overflow-wrap: break-word;
-      }
-      .news-timeline,
-      .news-card {
-        max-width: 21rem;
-      }
-      .news-content {
-        max-width: 18rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css?v=20261217-sec">
+  <link rel="stylesheet" href="assets/news.css">
 </head>
 <body>
   <header class="site-header">
@@ -210,7 +85,7 @@
       </div>
     </section>
     <section class="section">
-      <div class="container" style="max-width: 1040px; margin: 0 auto;">
+      <div class="container" data-layout="news-width">
         <div class="news-timeline" aria-label="Academic news timeline">
           <article class="news-card" id="switch-2026">
             <div class="news-date">Oct 2026</div>
@@ -224,7 +99,7 @@
           <article class="news-card featured">
             <div class="news-date">22 Sep 2026</div>
             <div class="news-content">
-              <span class="news-badge" style="background: rgba(212, 175, 55, 0.15); color: #8a6d3b;">Cover Feature</span>
+              <span class="news-badge" data-layout="gold-badge">Cover Feature</span>
               <h3>Cover published in Chemistry of Materials</h3>
               <p>Our research on magnetic and structural transitions in hybrid molybdenum(III) 2D halide double perovskites was featured on the cover of <em>Chemistry of Materials</em>. <a href="https://doi.org/10.1021/acs.chemmater.6c01087">View paper</a></p>
             </div>
@@ -497,7 +372,7 @@
     <div class="container">
       <div class="grid three">
         <div class="footer-col">
-          <h4 style="color: var(--navy); margin-bottom: 0.5rem;">Quick Links</h4>
+          <h4 data-layout="footer-title">Quick Links</h4>
           <ul class="list-clean">
             <li><a href="research.html">Research</a></li>
             <li><a href="publications.html">Publications</a></li>
@@ -505,7 +380,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4 style="color: var(--navy); margin-bottom: 0.5rem;">Academic Profiles</h4>
+          <h4 data-layout="footer-title">Academic Profiles</h4>
           <ul class="list-clean">
             <li><a href="https://scholar.google.com/citations?hl=en&user=TiL00-UAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
             <li><a href="https://orcid.org/0000-0002-5418-8577" target="_blank" rel="noopener noreferrer">ORCID</a></li>
@@ -514,19 +389,18 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4 style="color: var(--navy); margin-bottom: 0.5rem;">Contact</h4>
+          <h4 data-layout="footer-title">Contact</h4>
           <ul class="list-clean">
             <li><a href="mailto:deveshchandrabinwal@gmail.com">deveshchandrabinwal@gmail.com</a></li>
             <li>I-FIM, National University of Singapore</li>
           </ul>
         </div>
       </div>
-      <div style="margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; text-align: center; color: var(--muted); font-size: 0.9rem;">
-        &copy; 2026 Dr. Devesh Chandra Binwal
+      <div data-layout="footer-end">
+        &copy; 2026 Dr. Devesh Chandra Binwal · <a href="contact.html#privacy">Privacy</a>
       </div>
     </div>
   </footer>
-  <script data-goatcounter="https://dcbinwal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-  <script src="assets/site.js?v=20261217" defer></script>
+  <script src="assets/site.js?v=20261217-sec" defer></script>
 </body>
 </html>

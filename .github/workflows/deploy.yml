@@ -1,60 +1,55 @@
-name: Deploy static website to GitHub Pages
-
+name: Check and publish the static site
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
 
 jobs:
+  secrets-check:
+    uses: ./.github/workflows/gitleaks.yml
+
+  check:
+    name: Check the exact public files
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check scripts, privacy controls and public file list
+        run: |
+          node --check assets/site.js
+          node --check assets/gallery.js
+          node tools/security/validate-static-security.mjs
+          python3 tools/security/assemble.py --out _site
+      - name: Stage the validated release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          include-hidden-files: true
+
   deploy:
+    name: Publish the checked release
+    needs: [secrets-check, check]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Prepare static site
-        run: |
-          mkdir -p _site
-          cp index.html research.html publications.html highlights.html gallery.html news.html contact.html awards.html _site/
-          cp .nojekyll CNAME sitemap.xml robots.txt favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png android-chrome-192x192.png _site/
-          cp static/social-preview.png _site/social-preview.png
-          cp static/social-preview-v2.png _site/social-preview-v2.png
-          mkdir -p _site/assets
-          cp assets/site.css _site/assets/site.css
-          cp assets/site.js assets/home.js assets/gallery.js _site/assets/
-          cp -R assets/images _site/assets/images
-          cp -R assets/docs _site/assets/docs
-          cp -R assets/icons _site/assets/icons
-          mkdir -p _site/assets/media
-          cp assets/media/home-periodic-table-mo-transition.mp4 assets/media/crystal-video-theme-1.mp4 assets/media/her-video-theme-3.mp4 _site/assets/media/
-          if [ -d public/assets ]; then
-            mkdir -p _site/public
-            cp -R public/assets _site/public/assets
-          fi
-          mkdir -p _site/.well-known
-          cp .well-known/security.txt _site/.well-known/security.txt
-
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "_site"
-          include-hidden-files: true
-
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
