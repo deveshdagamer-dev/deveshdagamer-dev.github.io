@@ -153,6 +153,7 @@
   if (!tools) return;
   const [search, first] = tools.querySelectorAll("input");
   const cards = [...document.querySelectorAll("article[data-year]")];
+  const normalise = value => value.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
   const records = cards.map(card => {
     const title = card.querySelector(".pub-title").textContent.trim();
     const authors = card.querySelector(".authors").textContent.trim();
@@ -167,10 +168,10 @@
       "DO  - " + doi.slice(16), "UR  - " + doi, "ER  - "];
     link.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], {type:"application/x-research-info-systems"}));
     card.querySelector(".link-pills").append(link);
-    return {card, text: [title, authors, journal, doi].join(" ").toLowerCase().replace(/\s+/g, " ")};
+    return {card, text: normalise([title, authors, journal, doi, card.dataset.year].join(" "))};
   });
   function filter() {
-    const terms = search.value.trim().toLowerCase().split(/\s+/);
+    const terms = normalise(search.value).split(/\s+/);
     const years = new Set();
     let count = 0;
     for (const {card, text} of records) {
@@ -182,6 +183,10 @@
     tools.querySelector("output").textContent = count + (count === 1 ? " paper" : " papers");
   }
   tools.addEventListener("input", filter);
+  const requestedAuthor = new URLSearchParams(location.search).get("author");
+  if (["Rao", "Kanatzidis", "Seshadri", "Cheetham", "Biswas"].includes(requestedAuthor)) {
+    search.value = requestedAuthor;
+  }
   tools.hidden = false;
   filter();
 })();

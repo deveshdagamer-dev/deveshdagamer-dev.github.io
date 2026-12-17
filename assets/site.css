@@ -956,9 +956,9 @@ h3 { margin: 0 0 0.55rem; font-size: 1.08rem; }
 }
 
 .theme-1-media .theme-1-video {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
-  transform: scale(1.34);
+  transform: none;
 }
 
 .theme-3-media {
@@ -2291,3 +2291,38 @@ h3 { margin: 0 0 0.55rem; font-size: 1.08rem; }
 
 .gallery-item img[src$="devesh-binwal-profile.jpg"] { object-position:50% 12%; height:auto; }
 @media (max-width:540px) { .publications-page .nowrap-term { white-space:normal; overflow-wrap:anywhere; } }
+
+/* Size the name to its column, leaving room for text zoom and narrow phones. */
+.home-page .home-hero .container > div:first-child { container-type:inline-size; }
+.home-page .home-hero h1 {
+  max-width:none; font-size:clamp(2rem,6.95cqi,3.85rem);
+  letter-spacing:-.025em; line-height:1.1; text-wrap:balance;
+}
+.home-page .hero-copy p { text-align:left; text-wrap:pretty; }
+.research-page .page-hero .research-links a { color:#154e59; text-decoration:underline; text-underline-offset:.22em; }
+:where(article,h2,section)[id] { scroll-margin-top:7rem; }
+@media(max-width:540px) {
+  .home-page .home-hero h1 { font-size:clamp(1.85rem,10.5cqi,2.65rem); }
+  .nowrap-name,.nowrap-term { white-space:normal; overflow-wrap:anywhere; }
+  .home-page .hero-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-page .hero-actions .button { font-size:.87rem; padding:.55rem .25rem; }
+}
+@media(max-width:365px) { .home-page .hero-actions { grid-template-columns:1fr; } }
+
+@media (max-width:620px) {
+  .site-header .nav-links { display:flex; justify-content:center; gap:.12rem .48rem; }
+  .site-header .nav-links a { padding:.45rem .25rem; }
+  .site-header .brand { align-self:center; }
+  .publications-page .pub-title { overflow-wrap:anywhere; }
+  .home-page .identity { text-wrap:balance; }
+  .home-page .hero-actions .button:last-child { grid-column:1/-1; }
+}
+
+.publications-page .pub-body.no-media { grid-template-columns:minmax(0,1fr); }
+@media(max-width:620px) {
+  .publications-page .pub-body { grid-template-columns:minmax(0,1fr); }
+  .publications-page .pub-body .pub-toc { max-width:min(100%,260px); justify-self:center; margin:0 !important; }
+  .publications-page .pub-body .journal-mark { position:static; display:block; margin:0 0 .6rem; }
+  .publications-page .pub-body .journal-mark + .pub-title { padding:0; }
+  :where(article,h2,section,div)[id] { scroll-margin-top:10rem; }
+}

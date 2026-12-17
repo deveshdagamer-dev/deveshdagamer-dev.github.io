@@ -43,6 +43,7 @@
     },
     "about": {
       "@type": "Person",
+      "@id": "https://deveshbinwal.com/#person",
       "name": "Dr. Devesh Chandra Binwal",
       "url": "https://deveshbinwal.com/",
       "sameAs": [
@@ -65,7 +66,7 @@
   <link rel="icon" href="favicon-32x32.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261217">
   <style>
     .news-timeline {
       width: 100%;
@@ -190,12 +191,12 @@
     <div class="nav-wrap">
       <a class="brand" href="/">Dr. Devesh Chandra Binwal</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="/">View homepage</a>
+        <a href="/">Home</a>
         <a href="research.html">Research</a>
         <a href="publications.html">Publications</a>
         <a href="highlights.html">Highlights</a>
         <a href="gallery.html">Gallery</a>
-        <a class="active" href="news.html">News</a>
+        <a class="active" aria-current="page" href="news.html">News</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>
@@ -211,6 +212,14 @@
     <section class="section">
       <div class="container" style="max-width: 1040px; margin: 0 auto;">
         <div class="news-timeline" aria-label="Academic news timeline">
+          <article class="news-card" id="switch-2026">
+            <div class="news-date">Oct 2026</div>
+            <div class="news-content">
+              <span class="news-badge">Attendance</span>
+              <h3>Singapore Week of Innovation and Technology (SWITCH 2026)</h3>
+              <p>I attended <a href="https://www.switchsg.org/">SWITCH 2026</a> at the Marina Bay Sands Expo &amp; Convention Centre in Singapore.</p>
+            </div>
+          </article>
           <article class="news-card featured"><div class="news-date">Sep 2026</div><div class="news-content"><span class="news-badge">Appointment</span><h3>Joined the National University of Singapore</h3><p>I joined the group of Prof. Sir Konstantin Novoselov, FRS, as a Research Fellow at the Institute for Functional Intelligent Materials. <a href="research.html">Published research</a></p></div></article>
           <article class="news-card featured">
             <div class="news-date">22 Sep 2026</div>
@@ -518,6 +527,6 @@
     </div>
   </footer>
   <script data-goatcounter="https://dcbinwal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-  <script src="assets/site.js" defer></script>
+  <script src="assets/site.js?v=20261217" defer></script>
 </body>
 </html>

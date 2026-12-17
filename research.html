@@ -44,6 +44,7 @@
     },
     "about": {
       "@type": "Person",
+      "@id": "https://deveshbinwal.com/#person",
       "name": "Dr. Devesh Chandra Binwal",
       "url": "https://deveshbinwal.com/",
       "jobTitle": "Research Fellow",
@@ -87,15 +88,15 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261217b">
 </head>
 <body>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="/">Dr. Devesh Chandra Binwal</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="/">View homepage</a>
-        <a class="active" href="research.html">Research</a>
+        <a href="/">Home</a>
+        <a class="active" aria-current="page" href="research.html">Research</a>
         <a href="publications.html">Publications</a>
         <a href="highlights.html">Highlights</a>
         <a href="gallery.html">Gallery</a>
@@ -111,6 +112,7 @@
         <p class="eyebrow">Research</p>
         <h1 class="page-title">Magnetic halide perovskites and layered materials</h1>
         <p class="lead">My published work explores how crystal structure and chemical composition influence magnetism and light absorption in molybdenum halides. A second strand of this work examines how layered materials catalyse hydrogen evolution.</p>
+        <p class="research-links"><a href="#magnetism">Magnetic double perovskites</a><a href="#collaborations">Collaborators and papers</a><a href="publications.html">All publications</a></p>
       </div>
     </section>
 
@@ -118,7 +120,7 @@
       <div class="container research-themes">
         <article id="crystals" class="card research-theme research-theme-alt">
           <figure class="research-theme-media research-video-frame theme-1-media">
-            <video class="research-theme-video theme-1-video" controls preload="none" playsinline aria-label="Single-crystal growth and structure-property relationship animation" disablepictureinpicture>
+            <video class="research-theme-video theme-1-video" controls muted preload="metadata" playsinline aria-label="Single-crystal growth and structure-property relationship animation" disablepictureinpicture>
               <source src="assets/media/crystal-video-theme-1.mp4" type="video/mp4">
               <source src="public/assets/videos/theme-2.mp4" type="video/mp4">
             </video>
@@ -133,7 +135,7 @@
 
         <article id="magnetism" class="card research-theme">
           <figure class="research-theme-media research-theme-animation-media">
-            <video class="research-theme-video" controls preload="none" playsinline aria-label="Animated schematic of dimensional reduction in halide double perovskites">
+            <video class="research-theme-video" controls muted preload="metadata" playsinline aria-label="Animated schematic of dimensional reduction in halide double perovskites">
               <source src="public/assets/research/theme1-perovskite-transition.mp4" type="video/mp4">
               <a href="public/assets/research/theme1-perovskite-transition.gif">View the halide perovskite dimensional reduction animation.</a>
             </video>
@@ -148,7 +150,7 @@
 
         <article id="her" class="card research-theme research-theme-warm">
           <figure class="research-theme-media research-video-frame theme-3-media">
-            <video class="research-theme-video theme-3-video" controls preload="none" playsinline aria-label="Hydrogen evolution visual for transition-metal dichalcogenides">
+            <video class="research-theme-video theme-3-video" controls muted preload="metadata" playsinline aria-label="Hydrogen evolution visual for transition-metal dichalcogenides">
               <source src="assets/media/her-video-theme-3.mp4" type="video/mp4">
               <source src="public/assets/research/theme-3-tmd-her-final.mp4" type="video/mp4">
               <a href="public/assets/research/theme-3-tmd-her-final.mp4">View the transition-metal dichalcogenides hydrogen evolution video.</a>
@@ -163,16 +165,16 @@
         </article>
       </div>
     </section>
-  <section class="section"><div class="container"><h2>Selected collaborations</h2><div class="coauthor-photos">
-    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/with-prof-rao-2022.jpg" width="1600" height="739" alt="Devesh Chandra Binwal with Prof. C. N. R. Rao, FRS"></a><figcaption>Prof. C. N. R. Rao, FRS</figcaption></figure>
-    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/prof-mercouri-kanatzidis.jpg" width="968" height="1000" alt="Devesh Chandra Binwal with Prof. Mercouri G. Kanatzidis"></a><figcaption>Prof. Mercouri G. Kanatzidis</figcaption></figure>
-    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/prof-ram-seshadri.jpg" width="1333" height="1000" alt="Devesh Chandra Binwal with Prof. Ram Seshadri"></a><figcaption>Prof. Ram Seshadri</figcaption></figure>
-    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/prof-anthony-cheetham.jpg" width="1000" height="1000" alt="Devesh Chandra Binwal with Prof. Sir Anthony K. Cheetham, FRS"></a><figcaption>Prof. Sir Anthony K. Cheetham, FRS</figcaption></figure>
+  <section class="section"><div class="container"><h2 id="collaborations">Selected collaborations</h2><div class="coauthor-photos">
+    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/with-prof-rao-2022.jpg" width="1600" height="739" alt="Devesh Chandra Binwal with Prof. C. N. R. Rao, FRS"></a><figcaption><a href="publications.html?author=Rao#paper-tools">Prof. C. N. R. Rao, FRS</a></figcaption></figure>
+    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/prof-mercouri-kanatzidis.jpg" width="968" height="1000" alt="Devesh Chandra Binwal with Prof. Mercouri G. Kanatzidis"></a><figcaption><a href="publications.html?author=Kanatzidis#paper-tools">Prof. Mercouri G. Kanatzidis</a></figcaption></figure>
+    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/prof-ram-seshadri.jpg" width="1333" height="1000" alt="Devesh Chandra Binwal with Prof. Ram Seshadri"></a><figcaption><a href="publications.html?author=Seshadri#paper-tools">Prof. Ram Seshadri</a></figcaption></figure>
+    <figure><a href="gallery.html"><img loading="lazy" decoding="async" src="assets/images/prof-anthony-cheetham.jpg" width="1000" height="1000" alt="Devesh Chandra Binwal with Prof. Sir Anthony K. Cheetham, FRS"></a><figcaption><a href="publications.html?author=Cheetham#paper-tools">Prof. Sir Anthony K. Cheetham, FRS</a></figcaption></figure>
 </div>
   <div class="grid three">
   <article class="card"><h3>Hydrogen evolution</h3><p>My work with Prof. C. N. R. Rao, FRS, and colleagues has explored <a href="https://doi.org/10.1021/acsaem.0c02874">MoS₂ nanotube composites</a> and the effect of <a href="https://doi.org/10.1002/chem.71188">organic ammonium cations on 1T-rich MoS₂</a>.</p></article>
   <article class="card"><h3>Layered transition-metal halides</h3><p>In our <a href="https://doi.org/10.1021/jacs.1c12760">2022 JACS paper</a>, Prof. Mercouri G. Kanatzidis, Prof. Ram Seshadri, Prof. Sir Anthony K. Cheetham, FRS, Dr. Pratap Vishnoi and I worked with colleagues to explore hybrid layered double perovskites containing transition metals.</p></article>
-  <article class="card"><h3>Magnetic and structural transitions</h3><p>With Khyati Anand, Animesh Bhui, Prof. Kanishka Biswas and Dr. Pratap Vishnoi, I investigated how structural transitions relate to magnetism in <a href="https://doi.org/10.1021/acs.chemmater.6c01087">layered molybdenum(III) halides</a>.</p></article>
+  <article class="card"><h3>Magnetic and structural transitions</h3><p>With Khyati Anand, Animesh Bhui, <a href="publications.html?author=Biswas#paper-tools">Prof. Kanishka Biswas</a> and Dr. Pratap Vishnoi, I investigated how structural transitions relate to magnetism in <a href="https://doi.org/10.1021/acs.chemmater.6c01087">layered molybdenum(III) halides</a>.</p></article>
   </div></div></section></main>
 
   <footer class="site-footer">
@@ -181,7 +183,7 @@
         <div class="footer-col">
           <h4 style="color: var(--navy); margin-bottom: 0.5rem;">Quick Links</h4>
           <ul class="list-clean">
-            <li><a class="active" href="research.html">Research</a></li>
+            <li><a class="active" aria-current="page" href="research.html">Research</a></li>
             <li><a href="publications.html">Publications</a></li>
             <li><a href="highlights.html">Highlights</a></li>
           </ul>
@@ -208,7 +210,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/site.js" defer></script>
+  <script src="assets/site.js?v=20261217" defer></script>
   <script data-goatcounter="https://dcbinwal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
